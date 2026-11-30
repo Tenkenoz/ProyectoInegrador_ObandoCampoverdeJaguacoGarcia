@@ -9,7 +9,7 @@ borradores de evidencia.
 | Escenario | Resultado observado | Evidencia |
 | --- | --- | --- |
 | **E01 · feature → dev** | Compilación, pruebas, análisis y gate exitosos. El merge requiere una aprobación. | [PR 2][pr2] · [Actions][r01] · [JSON](E01-scan-passed.json) |
-| **E02 · Hallazgo bloqueante** | El modelo reportó un hallazgo bloqueante en un fixture aislado. Falló el check requerido y Telegram registró el envío. | [PR 4][pr4] · [Actions][r02] · [JSON](E02-scan-blocked.json) · [Telegram][telegram] |
+| **E02 · Hallazgo bloqueante** | El modelo reportó un hallazgo bloqueante en un fixture aislado. Falló el check requerido y el equipo confirmó la recepción del aviso. | [PR 4][pr4] · [Actions][r02] · [JSON](E02-scan-blocked.json) · [Telegram][telegram] · [Captura](E02-telegram-received.png) |
 | **E03 · feature → test** | El workflow rechazó el salto y falló el gate de `test`. | [PR 3][pr3] · [Actions][r03] |
 | **E04 · feature → main** | El workflow rechazó el salto y falló el gate de `main`. | [PR 7][pr7] · [Actions][r04] |
 | **E05 · dev → main** | La condición del workflow rechazó esta ruta en la prueba local. El PR remoto queda pendiente hasta que `dev` tenga un cambio integrado. | [Rutas comprobadas](branch-route-local.json) |
@@ -21,8 +21,10 @@ borradores de evidencia.
 | **E11 · Push directo** | GitHub devolvió `GH006` y rechazó la actualización directa a `dev`. | [Respuesta de GitHub](E11-push-rejected.json) · [Protecciones](branches.json) |
 | **E12 · Fallo de Telegram** | Se simuló localmente una respuesta HTTP 401 con el notificador real y el reporte E02. El gate remoto seguía fallido antes y después. | [Registro de la simulación](E12-telegram-failure-simulated.json) |
 
-El log de [Telegram][telegram] muestra «Notificación enviada». La captura del
-chat se incorporará cuando el equipo la comparta.
+El [log de Telegram][telegram] muestra «Notificación enviada». La
+[captura del chat](E02-telegram-received.png) confirma la recepción: muestra
+un hallazgo bloqueante, las categorías A01:2025 y API1:2023 y el enlace a
+la ejecución del escáner del PR 4.
 
 [pr2]: https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/pull/2
 [pr3]: https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/pull/3
