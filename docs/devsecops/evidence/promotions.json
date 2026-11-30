@@ -177,10 +177,12 @@
   },
   "E05": {
     "pull_request": {
-      "mergeCommit": null,
-      "mergeStateStatus": "BLOCKED",
+      "mergeCommit": {
+        "oid": "4c1601ebb6f867bd7a078b960e39fe8a37ab7f28"
+      },
+      "mergeStateStatus": "UNKNOWN",
       "reviewDecision": "REVIEW_REQUIRED",
-      "state": "OPEN",
+      "state": "MERGED",
       "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/pull/9"
     },
     "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46353552366",
@@ -417,10 +419,12 @@
   },
   "E07": {
     "pull_request": {
-      "mergeCommit": null,
-      "mergeStateStatus": "BLOCKED",
-      "reviewDecision": "REVIEW_REQUIRED",
-      "state": "OPEN",
+      "mergeCommit": {
+        "oid": "01cbd77c222d4426a94e22bd88c31a92fcc0c0df"
+      },
+      "mergeStateStatus": "UNKNOWN",
+      "reviewDecision": "APPROVED",
+      "state": "MERGED",
       "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/pull/11"
     },
     "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46353768826",

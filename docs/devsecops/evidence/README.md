@@ -14,7 +14,7 @@ borradores de evidencia.
 | **E04 · feature → main** | El workflow rechazó el salto y falló el gate de `main`. | [PR 7][pr7] · [Actions][r04] |
 | **E05 · dev → main** | El workflow rechazó el salto y falló el check obligatorio de `main`. | [PR 9][pr9] · [Actions][r05] |
 | **E06 · dev → test** | Pasaron análisis, compilación, pruebas de integración y pruebas de API, autenticación y autorización. El PR aprobado se integró en `test`. | [PR 10][pr10] · [Actions][r06] · [JSON](E06-promotion-scan.json) |
-| **E07 · test → main** | Pasaron los checks, incluida la validación final de contratos OpenAPI. El merge queda pendiente de aprobación. | [PR 11][pr11] · [Actions][r07] · [JSON](E07-promotion-scan.json) |
+| **E07 · test → main** | Pasaron los checks, incluida la validación final de contratos OpenAPI. El PR aprobado se integró en `main` mediante el commit `01cbd77`. | [PR 11][pr11] · [Actions][r07] · [JSON](E07-promotion-scan.json) |
 | **E08 · Error del modelo** | Un fixture ilegible hizo que la CLI generara `result: error`. El gate falló aunque las pruebas pasaron. | [PR 5][pr5] · [Actions][r08] · [JSON](E08-scan-error.json) |
 | **E09 · Prueba fallida** | Falló una aserción deliberada. El escáner pasó y el gate falló por la prueba unitaria. | [PR 6][pr6] · [Actions][r09] · [JSON](E09-scan-passed-tests-failed.json) |
 | **E10 · Corrección y reejecución** | Se corrigió el fixture en el mismo PR. Se volvió a escanear el archivo TypeScript, hubo cero hallazgos bloqueantes y pasaron las pruebas y el gate. | [PR 4][pr4] · [Actions][r10] · [JSON](E10-after-correction.json) |
