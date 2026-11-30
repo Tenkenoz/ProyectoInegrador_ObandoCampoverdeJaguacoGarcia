@@ -7,6 +7,10 @@ Monorepo de microservicios NestJS con pnpm Workspaces y Nx.
 | `ms-users-nestjs` | `ms-users-nestjs/` | Usuarios y autenticación (`user-service` en pnpm) |
 | `ms-stego` | `ms-stego/` | Análisis de esteganografía |
 
+## Integración continua
+
+El flujo de promoción y sus controles están descritos en la [guía DevSecOps](.github/devsecops/README.md).
+
 ## Inicio rápido con Docker
 
 Requisitos: Git, Docker con Compose, Node.js >=22 y OpenSSL 3 (en Windows, el
