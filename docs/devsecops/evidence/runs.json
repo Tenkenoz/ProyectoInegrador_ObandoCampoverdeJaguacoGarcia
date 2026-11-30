@@ -1,0 +1,191 @@
+{
+  "E01": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262719",
+    "head_sha": "bb312e27bbbb2880d33ee3754db198daa492ce39",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262719/job/141602840106"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262719/job/141602865722"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262719/job/141602865806"
+      },
+      {
+        "name": "DevSecOps gate (dev)",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262719/job/141603218743"
+      }
+    ]
+  },
+  "E02": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164",
+    "head_sha": "457d03c5afafbdc7c0f6154fffa6f7b5576e945d",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164/job/141623697741"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164/job/141623722869"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164/job/141623722895"
+      },
+      {
+        "name": "DevSecOps gate (dev)",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164/job/141624122274"
+      }
+    ]
+  },
+  "E03": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262316",
+    "head_sha": "bb312e27bbbb2880d33ee3754db198daa492ce39",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262316/job/141602828636"
+      },
+      {
+        "name": "DevSecOps gate (test)",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262316/job/141602850159"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "skipped",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262316/job/141602851743"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "skipped",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46344262316/job/141602852047"
+      }
+    ]
+  },
+  "E04": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350837659",
+    "head_sha": "bb312e27bbbb2880d33ee3754db198daa492ce39",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350837659/job/141623739668"
+      },
+      {
+        "name": "DevSecOps gate (main)",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350837659/job/141623773381"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "skipped",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350837659/job/141623774051"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "skipped",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350837659/job/141623774274"
+      }
+    ]
+  },
+  "E08": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276",
+    "head_sha": "4833ff08edb615a12c0dd8c5ae00c0cbc71adc86",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276/job/141623713241"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276/job/141623737284"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276/job/141623737315"
+      },
+      {
+        "name": "DevSecOps gate (dev)",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276/job/141624126657"
+      }
+    ]
+  },
+  "E09": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350834327",
+    "head_sha": "916be7d4b4aa49ac0e599cf0b67ed278382ca3f2",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350834327/job/141623729172"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350834327/job/141623754218"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350834327/job/141623754268"
+      },
+      {
+        "name": "DevSecOps gate (dev)",
+        "conclusion": "failure",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350834327/job/141624024817"
+      }
+    ]
+  },
+  "E10": {
+    "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46351066071",
+    "head_sha": "bb5f9426e221274ad65329f6158a7e9b60466675",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "Validate promotion",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46351066071/job/141624465605"
+      },
+      {
+        "name": "Scan changed files",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46351066071/job/141624493482"
+      },
+      {
+        "name": "Build and test services",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46351066071/job/141624493500"
+      },
+      {
+        "name": "DevSecOps gate (dev)",
+        "conclusion": "success",
+        "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46351066071/job/141624899965"
+      }
+    ]
+  }
+}

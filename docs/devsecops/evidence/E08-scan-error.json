@@ -1,0 +1,136 @@
+{
+  "commit": "277e9db71c992826453e9880d3bf85ed1767cad8",
+  "base": "69045304839a3b9a0b8ce16dc506f6b84ecc6297",
+  "findings": [],
+  "blocking_count": 0,
+  "blocking_threshold": 0.8,
+  "changed_files": [
+    "ms-users-nestjs/evidence-fixtures/unreadable.ts"
+  ],
+  "title": "Análisis de seguridad de microservicios",
+  "project": ".",
+  "model": "logistic_regression",
+  "threshold": 0.5,
+  "services": [
+    ".",
+    "ms-stego",
+    "ms-users-nestjs"
+  ],
+  "files_analyzed": 0,
+  "units_analyzed": 0,
+  "skipped": [
+    {
+      "path": "ms-users-nestjs/evidence-fixtures/unreadable.ts",
+      "reason": "archivo ilegible como UTF-8"
+    }
+  ],
+  "catalogs": {
+    "owasp2025": [
+      {
+        "id": "A01:2025",
+        "name": "Broken Access Control",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A02:2025",
+        "name": "Security Misconfiguration",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A03:2025",
+        "name": "Software Supply Chain Failures",
+        "status": "no evaluada"
+      },
+      {
+        "id": "A04:2025",
+        "name": "Cryptographic Failures",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A05:2025",
+        "name": "Injection",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A06:2025",
+        "name": "Insecure Design",
+        "status": "no evaluada"
+      },
+      {
+        "id": "A07:2025",
+        "name": "Authentication Failures",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A08:2025",
+        "name": "Software or Data Integrity Failures",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "A09:2025",
+        "name": "Security Logging and Alerting Failures",
+        "status": "no evaluada"
+      },
+      {
+        "id": "A10:2025",
+        "name": "Mishandling of Exceptional Conditions",
+        "status": "incluida en el modelo"
+      }
+    ],
+    "api2023": [
+      {
+        "id": "API1:2023",
+        "name": "Broken Object Level Authorization",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "API2:2023",
+        "name": "Broken Authentication",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "API3:2023",
+        "name": "Broken Object Property Level Authorization",
+        "status": "no evaluada"
+      },
+      {
+        "id": "API4:2023",
+        "name": "Unrestricted Resource Consumption",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "API5:2023",
+        "name": "Broken Function Level Authorization",
+        "status": "no evaluada"
+      },
+      {
+        "id": "API6:2023",
+        "name": "Unrestricted Access to Sensitive Business Flows",
+        "status": "no evaluada"
+      },
+      {
+        "id": "API7:2023",
+        "name": "Server Side Request Forgery",
+        "status": "no evaluada"
+      },
+      {
+        "id": "API8:2023",
+        "name": "Security Misconfiguration",
+        "status": "incluida en el modelo"
+      },
+      {
+        "id": "API9:2023",
+        "name": "Improper Inventory Management",
+        "status": "no evaluada"
+      },
+      {
+        "id": "API10:2023",
+        "name": "Unsafe Consumption of APIs",
+        "status": "no evaluada"
+      }
+    ]
+  },
+  "result": "error",
+  "error": "ValueError",
+  "github_run": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350829276"
+}

@@ -276,3 +276,15 @@ La verificación completa T01–T12, la colección Postman y la presentación
 están en [docs/EJECUCION.md](docs/EJECUCION.md),
 [docs/SEED.md](docs/SEED.md) y
 [docs/PRESENTACION.md](docs/PRESENTACION.md).
+
+## Pipeline DevSecOps
+
+Los cambios siguen el flujo `feature/* → dev → test → main`. Cada PR
+valida la ruta de integración, escanea los archivos modificados con un
+modelo SEMMA fijado y ejecuta las pruebas de su etapa. GitHub exige
+`DevSecOps gate (<rama>)` en la rama destino.
+
+- [Instalación, configuración y ejecución del pipeline](docs/devsecops/README.md).
+- [Evidencias de los escenarios de la guía](docs/devsecops/evidence/README.md).
+
+![Arquitectura del pipeline DevSecOps](docs/devsecops/architecture.svg)
