@@ -27,9 +27,11 @@ workflows, política, notificación y el pin del modelo.
 La notificación se ejecuta en un workflow aparte, con el código de la
 rama predeterminada. Lee el reporte como datos y nunca ejecuta el contenido
 del PR. Los valores `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` se configuran
-como secretos del entorno `devsecops-telegram` en **Settings → Environments**.
-Restringe el entorno a la rama `main` antes de cargar los valores. Un fallo en el envío
-queda en el run de notificación y el check de integración sigue fallando.
+como secretos de Actions del repositorio. Esta es la configuración
+actual. Si el equipo reduce su alcance al entorno `devsecops-telegram`,
+primero debe restringir el entorno a `main` y mover allí ambos secretos.
+Un fallo en el envío queda en el run de notificación y el check de
+integración sigue fallando.
 
 ## Promoción
 

@@ -1,0 +1,35 @@
+{
+  "method": "local execution of the workflow case block",
+  "routes": [
+    {
+      "source": "feature/evidence",
+      "target": "dev",
+      "exit_code": 0
+    },
+    {
+      "source": "feature/evidence",
+      "target": "test",
+      "exit_code": 1
+    },
+    {
+      "source": "feature/evidence",
+      "target": "main",
+      "exit_code": 1
+    },
+    {
+      "source": "dev",
+      "target": "test",
+      "exit_code": 0
+    },
+    {
+      "source": "test",
+      "target": "main",
+      "exit_code": 0
+    },
+    {
+      "source": "dev",
+      "target": "main",
+      "exit_code": 1
+    }
+  ]
+}

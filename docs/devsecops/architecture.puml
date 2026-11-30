@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam rectangle {
+  BackgroundColor #F2F7FA
+  BorderColor #477287
+  FontColor #152F3D
+}
+rectangle "Promoción por PR\nfeature/* → dev → test → main" as PR
+rectangle "Validar origen\ny destino del PR" as Branch
+rectangle "Analizar el diff\nModelo SEMMA fijado" as Scan
+rectangle "Compilar y probar\nControles por etapa" as Tests
+rectangle "Check obligatorio\nDevSecOps gate (<rama>)" as Gate
+rectangle "GitHub\nHabilita o bloquea el merge" as Merge
+rectangle "Artefacto\nanalysis.json" as Report
+rectangle "Workflow de notificación\nCódigo de main" as Notify
+rectangle "Telegram\nAlertas bloqueantes" as Telegram
+PR --> Branch
+Branch --> Scan
+Branch --> Tests
+Scan --> Gate
+Tests --> Gate
+Gate --> Merge
+Scan --> Report
+Report --> Notify
+Notify --> Telegram
+@enduml
