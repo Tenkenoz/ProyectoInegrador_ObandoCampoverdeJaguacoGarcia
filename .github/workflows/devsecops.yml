@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: Cotbert2/StaticSecurityScanner
-          ref: 50375dd094407ff9718865a6395d62d0c91427d8
+          ref: 041fe1b62d5d549340b40ac2f9ca0403d9b5a1ab
           path: scanner
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
