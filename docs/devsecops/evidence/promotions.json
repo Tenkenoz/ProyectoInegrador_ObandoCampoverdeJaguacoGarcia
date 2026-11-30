@@ -239,7 +239,9 @@
         "url": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46353552366/job/141632356952",
         "checks": []
       }
-    ]
+    ],
+    "observed_at_check_completion": "BLOCKED",
+    "later_state_note": "GitHub marked the draft as merged indirectly after PR 11. The failed dev-to-main gate was not used for the merge."
   },
   "E06": {
     "pull_request": {

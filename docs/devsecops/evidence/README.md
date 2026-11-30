@@ -12,7 +12,7 @@ borradores de evidencia.
 | **E02 · Hallazgo bloqueante** | El modelo reportó un hallazgo bloqueante en un fixture aislado. Falló el check requerido y el equipo confirmó la recepción del aviso. | [PR 4][pr4] · [Actions][r02] · [JSON](E02-scan-blocked.json) · [Telegram][telegram] · [Captura](E02-telegram-received.png) |
 | **E03 · feature → test** | El workflow rechazó el salto y falló el gate de `test`. | [PR 3][pr3] · [Actions][r03] |
 | **E04 · feature → main** | El workflow rechazó el salto y falló el gate de `main`. | [PR 7][pr7] · [Actions][r04] |
-| **E05 · dev → main** | El workflow rechazó el salto y falló el check obligatorio de `main`. | [PR 9][pr9] · [Actions][r05] |
+| **E05 · dev → main** | En la prueba, el gate de `main` falló y GitHub marcó el PR como bloqueado. El PR quedó marcado como integrado de forma indirecta tras la promoción válida del PR 11. | [PR 9][pr9] · [Actions][r05] |
 | **E06 · dev → test** | Pasaron análisis, compilación, pruebas de integración y pruebas de API, autenticación y autorización. El PR aprobado se integró en `test`. | [PR 10][pr10] · [Actions][r06] · [JSON](E06-promotion-scan.json) |
 | **E07 · test → main** | Pasaron los checks, incluida la validación final de contratos OpenAPI. El PR aprobado se integró en `main` mediante el commit `01cbd77`. | [PR 11][pr11] · [Actions][r07] · [JSON](E07-promotion-scan.json) |
 | **E08 · Error del modelo** | Un fixture ilegible hizo que la CLI generara `result: error`. El gate falló aunque las pruebas pasaron. | [PR 5][pr5] · [Actions][r08] · [JSON](E08-scan-error.json) |
