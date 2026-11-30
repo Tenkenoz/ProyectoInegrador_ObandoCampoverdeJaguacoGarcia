@@ -1,6 +1,6 @@
 {
   "required_status_checks": {
-    "strict": true,
+    "strict": false,
     "checks": [{"context": "DevSecOps gate", "app_id": 15368}]
   },
   "enforce_admins": true,

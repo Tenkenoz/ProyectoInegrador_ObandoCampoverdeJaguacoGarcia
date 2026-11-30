@@ -19,7 +19,8 @@ workflows, política, notificación y el pin del modelo.
 La notificación se ejecuta en un workflow aparte, con el código de la
 rama predeterminada. Lee el reporte como datos y nunca ejecuta el contenido
 del PR. Los valores `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID` se configuran
-en **Settings → Secrets and variables → Actions**. Un fallo en el envío
+como secretos del entorno `devsecops-telegram` en **Settings → Environments**.
+Restringe el entorno a la rama `main` antes de cargar los valores. Un fallo en el envío
 queda en el run de notificación y el check de integración sigue fallando.
 
 ## Promoción
@@ -28,3 +29,8 @@ Los PR se abren en el mismo repositorio y deben seguir
 `feature/* → dev → test → main`. Para las promociones de `dev` a `test`
 y de `test` a `main`, conserva la historia mediante merge commit. La fase de
 pruebas usa PostgreSQL temporal y credenciales exclusivas para fixtures.
+
+La regla usa `strict: false` porque las promociones conservan el merge
+commit de la rama destino. Exigir que ese commit esté previamente en
+la rama de origen obligaría a incorporar cambios en sentido inverso.
+El workflow comprueba el resultado de integración generado para cada PR.

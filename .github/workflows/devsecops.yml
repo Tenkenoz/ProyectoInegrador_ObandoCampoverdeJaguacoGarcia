@@ -111,7 +111,7 @@ jobs:
         env:
           RUN_DB_TESTS: 'true'
           DB_HOST: '127.0.0.1'
-          DB_PORT: ${{ job.services.postgres.ports[5432] }}
+          DB_PORT: ${{ job.services.postgres.ports['5432'] }}
           DB_USERNAME: user_app
           DB_PASSWORD: ci_test_only
           DB_DATABASE: auth_test
