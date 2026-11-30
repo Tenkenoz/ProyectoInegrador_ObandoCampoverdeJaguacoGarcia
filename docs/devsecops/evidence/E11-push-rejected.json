@@ -1,0 +1,16 @@
+{
+  "base": "69045304839a3b9a0b8ce16dc506f6b84ecc6297",
+  "source": "feature/devsecops-smoke",
+  "destination": "dev",
+  "exit_code": 1,
+  "remote_response": [
+    "remote: error: GH006: Protected branch update failed for refs/heads/dev.        ",
+    "remote: ",
+    "remote: - New changes require approval from someone other than the last pusher.        ",
+    "remote: ",
+    "remote: - Required status check \"DevSecOps gate (dev)\" is expected.        ",
+    "To https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia.git",
+    " ! [remote rejected] feature/devsecops-smoke -> dev (protected branch hook declined)",
+    "error: failed to push some refs to 'https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia.git'"
+  ]
+}

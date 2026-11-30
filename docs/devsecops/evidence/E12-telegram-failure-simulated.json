@@ -1,0 +1,8 @@
+{
+  "method": "local HTTP simulation using the actual notifier and E02 report",
+  "telegram_http_response_simulated": 401,
+  "production_secrets_used": false,
+  "gate_before": "failure",
+  "gate_after": "failure",
+  "gate_run": "https://github.com/Tenkenoz/ProyectoInegrador_ObandoCampoverdeJaguacoGarcia/actions/runs/46350824164"
+}
