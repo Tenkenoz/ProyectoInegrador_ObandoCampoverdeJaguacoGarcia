@@ -130,7 +130,7 @@ jobs:
           pnpm --filter ms-stego openapi:export
 
   gate:
-    name: DevSecOps gate
+    name: DevSecOps gate (${{ github.base_ref }})
     needs: [branches, security, tests]
     if: always()
     runs-on: ubuntu-latest

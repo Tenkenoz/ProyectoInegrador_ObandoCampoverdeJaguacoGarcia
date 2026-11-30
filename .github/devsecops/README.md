@@ -3,7 +3,7 @@
 El workflow de PR ejecuta el escáner SEMMA con un modelo y una revisión
 fijados. Analiza los archivos modificados del resultado de integración,
 registra el SHA y adjunta el JSON al run. Los resultados 1 y 2 hacen fallar
-`Scan changed files` y, por tanto, el control requerido `DevSecOps gate`.
+`Scan changed files` y, por tanto, el control requerido `DevSecOps gate (<rama>)`.
 La política bloquea alertas de control de acceso, inyección o autenticación
 de las categorías A01, A05, API1 y API2 a partir de 0,80.
 
@@ -11,8 +11,16 @@ de las categorías A01, A05, API1 y API2 a partir de 0,80.
 
 Un administrador debe aplicar las reglas de
 [`branch-protection.json`](branch-protection.json) a `dev`, `test` y `main`,
-una vez registrado el check de GitHub Actions. Confirmar que `DevSecOps gate`
-aparezca como obligatorio y con GitHub Actions como origen esperado. El
+una vez registrado el check de GitHub Actions. Cada rama tiene su propio
+check, para que un resultado de otra promoción no lo pueda satisfacer.
+El administrador puede aplicar la política desde la raíz con:
+
+```bash
+python3 .github/devsecops/protect.py
+```
+
+Confirmar que el check de cada rama aparezca como obligatorio y con
+GitHub Actions como origen esperado. El
 archivo CODEOWNERS requiere la revisión del propietario para cambios a
 workflows, política, notificación y el pin del modelo.
 
