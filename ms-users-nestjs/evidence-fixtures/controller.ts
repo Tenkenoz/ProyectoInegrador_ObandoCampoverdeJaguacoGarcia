@@ -1,4 +1,4 @@
 @Get("resource")
 handle() {
-  return this.drafts.load(ref);
+  return this.drafts.loadForOwner(ref, session.userId);
 }
