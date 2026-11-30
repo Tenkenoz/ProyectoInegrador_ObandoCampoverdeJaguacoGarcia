@@ -1,0 +1,23 @@
+[
+  {
+    "checks": [
+      "DevSecOps gate (dev)"
+    ],
+    "name": "dev",
+    "protected": true
+  },
+  {
+    "checks": [
+      "DevSecOps gate (test)"
+    ],
+    "name": "test",
+    "protected": true
+  },
+  {
+    "checks": [
+      "DevSecOps gate (main)"
+    ],
+    "name": "main",
+    "protected": true
+  }
+]
