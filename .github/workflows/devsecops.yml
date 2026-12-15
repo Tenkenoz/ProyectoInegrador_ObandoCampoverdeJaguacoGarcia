@@ -47,7 +47,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: Cotbert2/StaticSecurityScanner
-          ref: 041fe1b62d5d549340b40ac2f9ca0403d9b5a1ab
+          ref: ef399cd56cc337594d1eef47fa74bbb91b6c5925
           path: scanner
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -55,7 +55,7 @@ jobs:
           python-version: '3.13'
       - name: Install trusted scanner
         run: |
-          printf '%s  %s\n' '6c3f70a557c587bbf9eac38f3c3819fd1d123e5e4e61b837888ac78400a7a6b8' 'scanner/models/ci-scanner.joblib' | sha256sum --check
+          printf '%s  %s\n' '98ae6d020e73bef1d0f03e50c2f861289f9d7b3247b05a11161c3bb8142a3b1b' 'scanner/models/ci-scanner.joblib' | sha256sum --check
           python -m pip install ./scanner 'scikit-learn==1.9.1' 'joblib==1.6.0'
       - name: Scan pull request
         env:
