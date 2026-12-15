@@ -37,7 +37,7 @@ y se verifica el SHA-256 del modelo antes de abrirlo.
 | 1 | Hay un hallazgo bloqueante. El control requerido falla. |
 | 2 | El análisis no pudo completarse. El control requerido falla de forma preventiva. |
 
-La política bloquea A01:2025, A05:2025, API1:2023 y API2:2023 con una
+La política bloquea A01:2025, A05:2025, API1:2023, API2:2023 y API10:2023 con una
 puntuación de al menos 0,80. El resto de los hallazgos permanece disponible
 en el reporte. La puntuación expresa la señal del modelo y la severidad se
 estima según la categoría. El artefacto `security-report` contiene
