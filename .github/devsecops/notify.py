@@ -62,12 +62,51 @@ def fetch_report(repo, run_id):
             return json.loads(read_limited(stream))
 
 
-def summarize(report, repo, run_id):
+def fetch_run(repo, run_id):
+    url = f'https://api.github.com/repos/{repo}/actions/runs/{run_id}'
+    headers = {
+        'Authorization': f"Bearer {os.environ['GH_TOKEN']}",
+        'Accept': 'application/vnd.github+json',
+    }
+    with urlopen(Request(url, headers=headers), timeout=20) as response:
+        return json.loads(read_limited(response))
+
+
+def pull_request_context(event, repo, run_id):
+    run = event.get('workflow_run', {})
+    pull_requests = run.get('pull_requests') or []
+    if not pull_requests:
+        try:
+            run = {**run, **fetch_run(repo, run_id)}
+        except Exception:
+            pass
+        pull_requests = run.get('pull_requests') or []
+    pull_request = pull_requests[0] if pull_requests and isinstance(pull_requests[0], dict) else {}
+    head = pull_request.get('head') if isinstance(pull_request.get('head'), dict) else {}
+    base = pull_request.get('base') if isinstance(pull_request.get('base'), dict) else {}
+    actor = run.get('actor') if isinstance(run.get('actor'), dict) else {}
+    sender = event.get('sender') if isinstance(event.get('sender'), dict) else {}
+    return {
+        'pr_number': pull_request.get('number', '?'),
+        'source_branch': head.get('ref') or run.get('head_branch') or '?',
+        'target_branch': base.get('ref') or '?',
+        'developer': actor.get('login') or sender.get('login') or '?',
+        'head_sha': run.get('head_sha') or head.get('sha') or '',
+    }
+
+
+def safe_text(value, limit=160):
+    text = re.sub(r'[\r\n]+', ' ', str(value or '')).strip()
+    return text[:limit] or '?'
+
+
+def summarize(report, repo, run_id, event=None):
     if not isinstance(report, dict) or report.get('result') != 'blocked':
         return None
     threshold = 0.80
     alerts = []
-    for finding in report.get('findings', []):
+    findings = report.get('findings') if isinstance(report.get('findings'), list) else []
+    for finding in findings:
         if finding.get('blocking') is not True:
             continue
         tags = {
@@ -80,15 +119,60 @@ def summarize(report, repo, run_id):
         path = re.sub(r'[^a-zA-Z0-9._/-]', '?', str(finding.get('path', '')))[:140]
         line = finding.get('location', {}).get('start_line')
         line = line if isinstance(line, int) and 1 <= line <= 1_000_000 else '?'
-        alerts.append((path, line, sorted(tags)))
+        severity = safe_text(finding.get('severity') or 'no determinada', 40)
+        service = safe_text(finding.get('service') or '.', 80)
+        alerts.append((path, line, sorted(tags), severity, service))
     if not alerts:
         return None
-    lines = [f'Integración bloqueada en {repo}.', f'Hallazgos bloqueantes: {len(alerts)}.']
-    for path, line, tags in alerts[:4]:
-        lines.append(f'{path}:{line} · {", ".join(tags)}')
-        lines.extend(RECOMMENDATIONS[tag] for tag in tags)
-    lines.append(f'https://github.com/{repo}/actions/runs/{run_id}')
-    return '\n'.join(lines)
+    context = pull_request_context(event or {}, repo, run_id)
+    services = sorted({service for _, _, _, _, service in alerts if service and service != '.'})
+    if not services:
+        services = ['.']
+    commit = report.get('commit') or context['head_sha']
+    short_commit = str(commit)[:7] if commit else '?'
+    blocking_count = report.get('blocking_count')
+    if not isinstance(blocking_count, int) or blocking_count < 0:
+        blocking_count = len(alerts)
+    total = blocking_count if len(findings) == 0 else len(findings)
+    lines = [
+        '==================================================',
+        '⚠️ ALERTA DE SEGURIDAD: MERGE BLOQUEADO',
+        '==================================================',
+        '',
+        f'Repositorio    : {repo}',
+        f'Desarrollador  : {context["developer"]}',
+        f'Pull Request   : #{context["pr_number"]}',
+        f'Commit         : {short_commit}',
+        f'Integración    : {context["source_branch"]} -> {context["target_branch"]}',
+        f'Microservicios : {", ".join(services)}',
+        '',
+        '--------------------------------------------------',
+        ' RESULTADOS DEL ANÁLISIS',
+        '--------------------------------------------------',
+    ]
+    for index, (path, line, tags, severity, _) in enumerate(alerts[:4], 1):
+        lines.append(f'{index}. {", ".join(tags)}')
+        lines.append(f'   Ubicación : {path}:{line}')
+        lines.append(f'   Severidad : {severity}')
+        lines.append('   Mitigación:')
+        lines.extend(f'   - {RECOMMENDATIONS[tag]}' for tag in tags)
+        lines.append('')
+    if len(alerts) > 4:
+        lines.append(f'... y {len(alerts) - 4} hallazgo(s) bloqueante(s) adicional(es).')
+        lines.append('')
+    lines.extend([
+        '--------------------------------------------------',
+        ' RESULTADO GENERAL',
+        '--------------------------------------------------',
+        f'Total de vulnerabilidades detectadas : {total}',
+        f'Hallazgos bloqueantes                 : {blocking_count}',
+        'Estado                                : Integración rechazada / merge bloqueado',
+        '',
+        '--------------------------------------------------',
+        f'Reporte: https://github.com/{repo}/actions/runs/{run_id}',
+        '--------------------------------------------------',
+    ])
+    return '\n'.join(lines)[:4000]
 
 
 def main():
@@ -96,7 +180,7 @@ def main():
     run_id = int(event['workflow_run']['id'])
     repo = os.environ['GITHUB_REPOSITORY']
     report = fetch_report(repo, run_id)
-    message = summarize(report, repo, run_id)
+    message = summarize(report, repo, run_id, event)
     if message is None:
         print('La ejecución no produjo un reporte con hallazgos bloqueantes.')
         return
