@@ -66,6 +66,9 @@ jobs:
             --base "$BASE_SHA" --head "$MERGE_SHA" \
             --model scanner/models/ci-scanner.joblib \
             --output "$RUNNER_TEMP/devsecops-report"
+      - name: Publish security findings
+        if: always()
+        run: python3 project/.github/devsecops/summarize.py "$RUNNER_TEMP/devsecops-report/analysis.json"
       - name: Upload security report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
