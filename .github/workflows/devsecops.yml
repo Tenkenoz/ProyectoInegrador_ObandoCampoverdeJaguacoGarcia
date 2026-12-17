@@ -62,13 +62,18 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           MERGE_SHA: ${{ github.sha }}
         run: |
+          set +e
           static-security-scanner scan-pr project \
             --base "$BASE_SHA" --head "$MERGE_SHA" \
             --model scanner/models/ci-scanner.joblib \
             --output "$RUNNER_TEMP/devsecops-report"
-      - name: Publish security findings
-        if: always()
-        run: python3 project/.github/devsecops/summarize.py "$RUNNER_TEMP/devsecops-report/analysis.json"
+          scanner_status=$?
+          python3 project/.github/devsecops/summarize.py "$RUNNER_TEMP/devsecops-report/analysis.json"
+          summary_status=$?
+          if [ "$scanner_status" -ne 0 ]; then
+            exit "$scanner_status"
+          fi
+          exit "$summary_status"
       - name: Upload security report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
